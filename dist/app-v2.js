@@ -10,6 +10,10 @@ const services = {
   }
 };
 
+const apiBase = location.hostname === '2656077503-ui.github.io'
+  ? 'https://1534415324-gsgrczb2nn.ap-guangzhou.tencentscf.com'
+  : '.';
+
 const select = document.querySelector('#service-select');
 const fileInput = document.querySelector('#paper-file');
 const fileResult = document.querySelector('#file-result');
@@ -55,7 +59,7 @@ fileInput.addEventListener('change', () => {
 consent.addEventListener('change', updateReady);
 updateReady();
 
-fetch('./api/health', {cache: 'no-store'})
+fetch(`${apiBase}/api/health`, {cache: 'no-store'})
   .then(response => response.ok ? response.json() : null)
   .then(data => {
     apiReady = Boolean(data?.ready);
@@ -98,7 +102,7 @@ generateButton.addEventListener('click', async () => {
   resultsStatus.textContent = '正在翻译并生成 PDF，请勿关闭页面……';
   clearResult();
   try {
-    const response = await fetch(`./api/generate?service=${encodeURIComponent(select.value)}`, {
+    const response = await fetch(`${apiBase}/api/generate?service=${encodeURIComponent(select.value)}`, {
       method: 'POST',
       headers: {'Content-Type': 'application/octet-stream', 'X-Translation-Consent': 'yes',
                 'X-Upload-Filename': encodeURIComponent(validFile.name),
